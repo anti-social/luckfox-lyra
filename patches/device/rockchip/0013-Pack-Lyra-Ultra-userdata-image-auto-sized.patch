@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alexander Koval <kovalidis@gmail.com>
+Date: Wed, 25 Nov 2026 16:24:43 +0200
+Subject: Pack Lyra Ultra userdata image auto sized
+
+Build userdata.img only as big as its contents instead of the whole
+64M partition. rkscript's mount-helper grows the ext4 filesystem to the
+partition size on the first boot after flashing.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .chips/rk3506/luckfox_lyra_ultra_buildroot_emmc_defconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.chips/rk3506/luckfox_lyra_ultra_buildroot_emmc_defconfig b/.chips/rk3506/luckfox_lyra_ultra_buildroot_emmc_defconfig
+index 985b6bd..6da1e75 100644
+--- a/.chips/rk3506/luckfox_lyra_ultra_buildroot_emmc_defconfig
++++ b/.chips/rk3506/luckfox_lyra_ultra_buildroot_emmc_defconfig
+@@ -17,7 +17,7 @@ RK_BOOT_COMPRESSED=y
+ RK_EXTRA_PARTITION_NUM=1
+ RK_EXTRA_PARTITION_1_FSTYPE="ext4"
+ RK_EXTRA_PARTITION_1_SRC="$RK_SDK_DIR/userdata"
+-RK_EXTRA_PARTITION_1_SIZE="max"
++RK_EXTRA_PARTITION_1_SIZE="auto"
+ RK_PARAMETER="parameter-lyra-ultra-emmc.txt"
+ RK_USE_FIT_IMG=y
+ RK_ROOTFS_EXTRA_OVERLAY_DIRS="fw-env-emmc"

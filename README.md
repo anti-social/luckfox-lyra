@@ -103,7 +103,11 @@ podman run --rm -it -v "$PWD:/work" -w /work lyra-sdk ./build.sh extra-parts
 ```
 
 Files that the rootfs build installs into `/userdata` also end up in the image.
-On ext4 about 8MB go to the journal and inode tables, so ~56MB are usable.
+
+On Lyra Ultra the image is only as big as its contents (at least 8MB). On the
+first boot after flashing, rkscript's `mount-helper` grows the filesystem to
+the whole partition and leaves a `/userdata/.resized` marker. On ext4 about
+8MB go to the journal and inode tables, so ~56MB are usable.
 
 To update it from the running board, on Lyra Plus (SPI NAND):
 
