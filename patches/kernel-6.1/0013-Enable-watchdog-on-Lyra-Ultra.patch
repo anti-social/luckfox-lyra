@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alexander Koval <kovalidis@gmail.com>
+Date: Wed, 23 Dec 2026 12:43:25 +0200
+Subject: Enable watchdog on Lyra Ultra
+
+Enable wdt0 so the DesignWare watchdog driver registers /dev/watchdog.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ arch/arm/boot/dts/rk3506b-luckfox-lyra-ultra.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/arch/arm/boot/dts/rk3506b-luckfox-lyra-ultra.dts b/arch/arm/boot/dts/rk3506b-luckfox-lyra-ultra.dts
+index 3593c451c..9bb779cc9 100644
+--- a/arch/arm/boot/dts/rk3506b-luckfox-lyra-ultra.dts
++++ b/arch/arm/boot/dts/rk3506b-luckfox-lyra-ultra.dts
+@@ -207,6 +207,11 @@ &uart4 {
+ 	pinctrl-0 = <&rm_io8_uart4_tx &rm_io9_uart4_rx>;
+ };
+ 
++/**********watchdog**********/
++&wdt0 {
++	status = "okay";
++};
++
+ /**********pinctrl**********/
+ &pinctrl {
+ 	lcd {
